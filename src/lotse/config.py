@@ -88,8 +88,12 @@ REFUSAL_THRESHOLD: float | None = -5.8
 # file records which one ran.
 JUDGE_MODEL = "mistral-large-4-0"
 JUDGE_EFFORT = "medium"  # how much it reasons before the verdict: low, medium or high
-JUDGE_MAX_TOKENS = 3000  # its reasoning counts as output
-JUDGE_TIMEOUT_MS = 120_000  # reasoning first makes it slow
+# Its reasoning counts as output. At 3,000 the judge spent all of it reasoning on the longer
+# answers and returned no verdict; two of those needed 4,632 and 5,503 tokens. It wrote 29 to 39
+# tokens a second, so the timeout leaves room for the whole limit at the slowest.
+# eval/results/2026-11-20_judge_token_limit.json has the calls.
+JUDGE_MAX_TOKENS = 12_000
+JUDGE_TIMEOUT_MS = 480_000
 
 # USD per million tokens, input and output: list prices read on 2026-11-13.
 PRICES = {ANSWER_MODEL: (0.15, 0.60), JUDGE_MODEL: (0.70, 2.10)}

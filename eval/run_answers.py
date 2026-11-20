@@ -14,6 +14,7 @@ import re
 import statistics
 import subprocess
 import time
+from collections import Counter
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -40,6 +41,15 @@ BASELINE = HERE / "baseline.json"
 GATED = ("citation_validity", "faithfulness", "refusal_rate")
 # Wider than for retrieval, because the model gives different replies to the same prompt.
 TOLERANCE = 0.05
+# Why the check rejected a reply, by the wording of its reason in answer.check and prompts.
+REJECTIONS = {
+    "quote not word for word": "steht nicht wörtlich",
+    "quote under three words": "weniger als drei Wörter",
+    "number not in its source": "Die Zahl ",
+    "sentence without a source": "hat keine Quellenangabe",
+    "source without a quote": "fehlt ein Zitat",
+    "reply not valid JSON": prompts.INVALID,
+}
 
 JUDGE_TEXT = (HERE / "judge_prompt.md").read_text(encoding="utf-8")
 _sections = re.split(r"^## (\w+)\n", JUDGE_TEXT, flags=re.MULTILINE)  # intro, name, body, name, ...
@@ -154,6 +164,35 @@ def metrics(rows: list[dict], runs: int) -> dict:
     }
 
 
+def tally(rows: list[dict]) -> dict:
+    """What happened to each question, and what the metrics leave out, so nothing goes unseen."""
+    outcomes: dict[str, list[str]] = {}
+    for row in rows:
+        # A shown answer whose judge reply was unusable is "no_verdict", not hidden as "answered".
+        unjudged = "no_verdict" if answered(row) and row["answerable"] else row["status"]
+        outcomes.setdefault(row["id"], []).append(row.get("verdict") or unjudged)
+    graded = [row for row in rows if answered(row) and row["answerable"]]
+    rejections = Counter(
+        next((kind for kind, words in REJECTIONS.items() if words in failure), "other")
+        for row in rows
+        for failure in row["failures"]
+    )
+    return {
+        # Left out of correctness or faithfulness because the judge's reply was unusable.
+        "judge_failures": {
+            "correctness": sum(row["verdict"] is None for row in graded),
+            "support": sum(row["support"] is None for row in graded),
+            "of": len(graded),
+        },
+        "sentences": {
+            "rated": sum(row["sentences"] for row in graded),
+            "supported": sum(row["supported"] for row in graded),
+        },
+        "rejections": dict(rejections.most_common()),  # every rejected reply, first or retry
+        "outcomes": outcomes,
+    }
+
+
 def cost(model: str) -> float:
     used = llm.USAGE.get(model, {})
     return llm.usd(model, used.get("prompt", 0), used.get("completion", 0))
@@ -213,9 +252,6 @@ def main() -> None:
     DETAILS.write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8"
     )
-    outcomes: dict[str, list[str]] = {}
-    for row in rows:
-        outcomes.setdefault(row["id"], []).append(row.get("verdict") or row["status"])
     times = sorted(row["seconds"] for row in rows)
     # "-dirty" marks a run of code with uncommitted changes, which no commit hash describes.
     git = ["git", "describe", "--always", "--dirty", "--abbrev=7", "--exclude=*"]
@@ -241,10 +277,16 @@ def main() -> None:
         "usd_per_question": round(cost(config.ANSWER_MODEL) / len(rows), 5),
         "usd_judge_total": round(cost(config.JUDGE_MODEL), 3),
         "tokens": {model: dict(used) for model, used in llm.USAGE.items()},
-        "outcomes": outcomes,
-    }
+        # The best rerank score of each question, which REFUSAL_THRESHOLD is compared with.
+        "top_scores": {
+            q["id"]: round(ranked[q["question"]][0][0], 2) if ranked[q["question"]] else None
+            for q in questions
+        },
+    } | tally(rows)
     for name, value in result["metrics"].items():
         print(f"{name:26} {json.dumps(value)}")
+    print(f"judge replies unusable: {result['judge_failures']}")
+    print(f"rejected replies: {result['rejections']}")
     print(f"api_seconds {result['api_seconds']}  usd_per_question {result['usd_per_question']}")
     path = RESULTS / f"{result['date']}_{result['commit']}_answers.json"
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
