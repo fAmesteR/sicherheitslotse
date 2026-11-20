@@ -46,19 +46,25 @@ question, which is within noise and would need a new index.
 | Answer rate | 0.78 | 0.66 to 0.87 | 60 answerable questions | ≥ 0.90, missed |
 | Citation validity: first replies that pass the check | 0.77 | 0.66 to 0.87 | about 59 replies | |
 | Correctness: judged correct against the reference, "partly" counts as not correct | 0.84 | 0.72 to 0.92 | about 46 shown answers | ≥ 0.75 |
-| Faithfulness: sentences the judge finds supported by their source | 0.91 | 0.83 to 0.96 | about 79 sentences | ≥ 0.90 |
+| Faithfulness: sentences the judge finds supported by their source | 0.91 | 0.83 to 0.96 | about 79 sentences | ≥ 0.90, but 20 answers aren't in it, see below |
 | Refusal, all unanswerable questions | 18 of 20 in every run | 0.70 to 0.97 | | ≥ 0.80 |
 | Refusal, of those near-domain | 8 of 10 in every run | | | |
 | API time per answer, p50 and p95 | 1.3 s and 3.1 s | | | |
 | API cost per answer | $0.00035 | | | < 1 cent |
 
 The intervals use the per-run n, so they don't pretend three runs are three times the questions.
-The runs agree closely: answer rate 0.75, 0.78 and 0.82. Mistral Small writes the answers and
-Mistral Large judges them. In 3 of the 141 shown answers the judge returned no valid verdict, and
-correctness leaves those out. I haven't yet checked the judge's verdicts
-against my own. Every run is in
+The runs agree closely: answer rate 0.75, 0.78 and 0.82. Of the 180 tries at an answerable
+question, 28 ended without an answer because the check rejected both replies, and 11 because the
+model refused. Of the 69 replies the check rejected, 47 had a quote that wasn't word for word.
+
+Mistral Small writes the answers and Mistral Large judges them. The judge's reply was unusable for
+3 of the 141 shown answers on correctness and for 20 on faithfulness, and each metric leaves those
+out: faithfulness covers 121 of the 141 answers, and the 20 it misses are the longer ones. I
+haven't yet checked the judge's verdicts against my own. Every run is in
 [`eval/results`](eval/results), and [`eval/baseline.json`](eval/baseline.json) holds what CI
-compares against.
+compares against. The counts above are in
+[`2026-11-16_ffd9447_answers_tally.json`](eval/results/2026-11-16_ffd9447_answers_tally.json);
+`run_answers.py` now saves them with every run.
 
 ### The live demo
 
@@ -71,12 +77,14 @@ current version (`d44fc6d`):
 | For a visitor, network and queue included | 2.6 s | 4.6 s |
 
 With n = 30, p95 is the second-slowest question. The slowest for a visitor, 9.4 s, was the first
-question after the restart. The Mistral API cost $0.0094 for the 30, which is **$0.31 per 1,000
-queries** on this mix of 23 answerable and 7 unanswerable questions; 21 were answered and 9
-refused. The GPU is paid for by the flat Hugging Face PRO plan. The same 30 questions on the two
-earlier versions gave a visitor median of 2.5 and 2.3 s, so the differences are within the noise
-of a network and an API. All three runs are in [`eval/results`](eval/results), named
-`..._live.json`.
+question after the restart. Of the 23 answerable questions, 20 were answered and 3 refused; of the
+7 unanswerable ones, 6 were refused and 1 was answered, the site safety coordinator from the
+near-domain problem below. No question failed. The Mistral API cost $0.0094 for the 30, which is
+**$0.31 per 1,000 queries** on this mix. The GPU is paid for by the flat Hugging Face PRO plan.
+The same 30 questions on the two earlier versions gave a visitor median of 2.5 and 2.3 s, so the
+differences are within the noise of a network and an API. All three runs are in
+[`eval/results`](eval/results), named `..._live.json`; `run_live.py` now also saves the visitor's
+p50, p95 and outcomes in them, and stops with an error if a question failed.
 
 ### Reranker speed
 
@@ -151,7 +159,7 @@ compare each sentence with its highlighted quote.
 trainee may work, the system answered "8 hours" from the Arbeitszeitgesetz, which doesn't apply
 to minors. In the first run 7 of 10 such questions got an answer. The citation check can't catch
 this, because the quote is real. A rerank-score threshold doesn't separate them either: a cut at 0
-refuses 19 of the 20 unanswerable questions but also drops 19 of the 49 good answers. The
+refuses 18 of the 20 unanswerable questions but also 20 of the 60 answerable ones. The
 threshold the app uses, -5.8, sits in the gap below the lowest answerable dev question (-5.00).
 It refuses 7 off-topic and 1 near-domain question before any API call and costs no answerable
 one. The other near-domain questions score too high for it, so the prompt rule below has to do
@@ -159,12 +167,14 @@ that work.
 
 What helped was one rule in the prompt: check that a source covers the same group of people, the
 same role and the same subject, or refuse. I compared two wordings, three runs each, without the
-judge. The rule raised near-domain refusals from 4 to 5 of 10 to 8 to 9 of 10, and cost about 3
-of 60 answerable questions. A second wording that also named the laws' scope did no better and
-named topics from the dev questions, so I kept the plain one. With the judge it refused 7 of 10,
-and 8 of 10 once the reranker read the bare text. Still answered in every run: night work while
-pregnant and the site safety coordinator, where a neighbouring rule reads like a fit. This is the
-main open problem.
+judge. Against the same code without the rule, it raised near-domain refusals from 3 to 5 of 10
+to 8 to 9 of 10, and cost about 3 of 60 answerable questions. A second wording that also named
+the laws' scope refused about as many, 9 to 10 of 10, but named topics from the dev questions, so
+I kept the plain one. The runs are in
+[`2026-11-14_ffca045_prompt_variants.json`](eval/results/2026-11-14_ffca045_prompt_variants.json).
+With the judge it refused 7 of 10, and 8 of 10 once the reranker read the bare text. Still
+answered in every run: night work while pregnant and the site safety coordinator, where a
+neighbouring rule reads like a fit. This is the main open problem.
 
 **The number check let one invented number through.** "Mindestens zwei Ersthelfer" passed,
 because the passage contains the paragraph label "(2)". Now a number a sentence states must be a
@@ -175,15 +185,28 @@ letter ("m²" after normalisation, "M1.2") is no number. Tests cover each case.
 "zulässig, wenn der Arbeitnehmer krank ist" was found inside "unzulässig, wenn …". A number counted
 as backed when it came from the question, so after "Darf ich 14 Stunden am Tag arbeiten?" the
 sentence "Sie dürfen 14 Stunden arbeiten [1]" passed with any real quote. And "zwanzig" or "eine
-Woche" weren't read as numbers at all. All three are closed and tested. None of the 147 answers
-shown in the three dev runs fails the stricter check, so the numbers above still hold.
+Woche" weren't read as numbers at all. All three are closed and tested. The three dev runs above
+came before the fix, and none of their 147 shown answers fails the stricter check, so their
+numbers still hold.
 
 The review also asked for a check on meaning. I tried two rules against the judge's verdicts on
-the 238 sentences of those runs, 21 of which it found unsupported. Requiring a sentence to share a
-content word with its quotes would catch 3 of the 21 and reject 2 supported sentences. Flagging a
-"nicht" or "kein" on one side only would catch 4 and reject 20. Neither earns its place, and a
-reversed limit shares its words with the quote anyway. A model trained for entailment (NLI) could
-do this, at the cost of a third model.
+the 238 sentences it rated in those runs, 21 of which it found unsupported. Requiring a sentence
+to share a content word with its quotes would catch 3 of the 21 and reject 2 supported sentences.
+Flagging a "nicht" or "kein" on one side only would catch 4 and reject 20. Neither earns its
+place, and a reversed limit shares its words with the quote anyway. A model trained for
+entailment (NLI) could do this, at the cost of a third model.
+[`eval/recheck_answers.py`](eval/recheck_answers.py) reruns today's check and both rules on a
+run's stored answers, without an API call.
+
+**The judge ran out of room, and faithfulness didn't say so.** Mistral Large reasons before it
+answers, and the reasoning counts against its token limit. On the longer answers it spent all
+3,000 tokens reasoning and returned no verdict; sent again with room to finish, two of them
+needed 4,632 and 5,503. Faithfulness then left those answers out without a trace: 20 of the 141
+shown answers in the dev runs above, so its 0.91 describes the shorter ones. The limit is now
+12,000, every unusable judge reply is counted in the result file, and a shown answer without a
+verdict is recorded as "no_verdict" instead of "answered". The numbers above are still from the
+runs before the change. The calls are in
+[`2026-11-20_judge_token_limit.json`](eval/results/2026-11-20_judge_token_limit.json).
 
 **The live demo reloaded the reranker for every question.** The app loads it at startup with
 `load()`, and the search called `load(name)`. `functools.cache` keeps those as two entries, so the
@@ -192,8 +215,8 @@ runs in its own worker, every question loaded 2.3 GB again and took 5 to 7 s. Fi
 questions take 2 to 3 s.
 
 **Fusing the two searches is worse than dense search alone here**, 0.67 against 0.73 in
-Recall@5, because BM25 alone reaches only 0.42 on everyday wording. The reranker more than makes
-up for it (0.80).
+Recall@5, because BM25 alone reaches only 0.42, and 3 of 12 on everyday wording. The reranker
+more than makes up for it (0.83).
 
 **Questions that need two sections are the weak type.** Both sections are in the top 5 for 8 of
 12. About 8 of 12 get an answer, and the judge rates about 5 of 12 fully correct, up from 1
@@ -363,8 +386,9 @@ Client("fAmesteR/sicherheitslotse").predict("Wie lange darf ich am Tag arbeiten?
 ```
 
 The laws-only index is not the full index with a filter. BM25 scores a word by how rare it is, and
-that changes when 510 chunks leave: on the 28 dev questions, 12 get one or two different candidates
-out of 20. Numbers for the public demo therefore have to be measured on the index it uses.
+that changes when 510 chunks leave: on the 80 dev questions, 44 get between 1 and 5 different
+candidates out of 20 ([`2026-11-20_3ff927a_index_compare.json`](eval/results/2026-11-20_3ff927a_index_compare.json)).
+Numbers for the public demo therefore have to be measured on the index it uses.
 
 To measure the answers on the dev split:
 
