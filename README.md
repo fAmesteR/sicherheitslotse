@@ -43,28 +43,29 @@ question, which is within noise and would need a new index.
 
 | Answers, mean of three runs | Value | 95% interval | Out of, per run | Spec target |
 |---|---|---|---|---|
-| Answer rate | 0.78 | 0.66 to 0.87 | 60 answerable questions | ≥ 0.90, missed |
+| Answer rate | 0.80 | 0.68 to 0.88 | 60 answerable questions | ≥ 0.90, missed |
 | Citation validity: first replies that pass the check | 0.77 | 0.66 to 0.87 | about 59 replies | |
-| Correctness: judged correct against the reference, "partly" counts as not correct | 0.84 | 0.72 to 0.92 | about 46 shown answers | ≥ 0.75 |
-| Faithfulness: sentences the judge finds supported by their source | 0.91 | 0.83 to 0.96 | about 79 sentences | ≥ 0.90, but 20 answers aren't in it, see below |
+| Correctness: judged correct against the reference, "partly" counts as not correct | 0.85 | 0.73 to 0.93 | about 48 shown answers | ≥ 0.75 |
+| Faithfulness: sentences the judge finds supported by their source | 0.85 | 0.76 to 0.91 | about 98 sentences | ≥ 0.90, missed |
 | Refusal, all unanswerable questions | 18 of 20 in every run | 0.70 to 0.97 | | ≥ 0.80 |
 | Refusal, of those near-domain | 8 of 10 in every run | | | |
-| API time per answer, p50 and p95 | 1.3 s and 3.1 s | | | |
+| API time per answer, p50 and p95 | 1.3 s and 3.3 s | | | |
 | API cost per answer | $0.00035 | | | < 1 cent |
 
 The intervals use the per-run n, so they don't pretend three runs are three times the questions.
-The runs agree closely: answer rate 0.75, 0.78 and 0.82. Of the 180 tries at an answerable
-question, 28 ended without an answer because the check rejected both replies, and 11 because the
-model refused. Of the 69 replies the check rejected, 47 had a quote that wasn't word for word.
+The runs agree closely: answer rate 0.78, 0.83 and 0.78. Of the 180 tries at an answerable
+question, 24 ended without an answer because the check rejected both replies, and 12 because the
+model refused. Of the 64 replies the check rejected, 40 had a quote that wasn't word for word.
 
-Mistral Small writes the answers and Mistral Large judges them. The judge's reply was unusable for
-3 of the 141 shown answers on correctness and for 20 on faithfulness, and each metric leaves those
-out: faithfulness covers 121 of the 141 answers, and the 20 it misses are the longer ones. I
-haven't yet checked the judge's verdicts against my own. Every run is in
-[`eval/results`](eval/results), and [`eval/baseline.json`](eval/baseline.json) holds what CI
-compares against. The counts above are in
-[`2026-11-16_ffd9447_answers_tally.json`](eval/results/2026-11-16_ffd9447_answers_tally.json);
-`run_answers.py` now saves them with every run.
+Mistral Small writes the answers and Mistral Large judges them. The judge gave a usable reply for
+all 144 shown answers, on correctness and on faithfulness. That took a fix: in earlier runs
+faithfulness left out the longer answers, see below. 6 judge calls failed on the way, 5 with
+status 520 from the Cloudflare proxy in front of the API and 1 that timed out after 480 s. Each
+was sent again a minute later and went through. I haven't yet checked the judge's verdicts
+against my own. Every run is in [`eval/results`](eval/results), and
+[`eval/baseline.json`](eval/baseline.json) holds what CI compares against. The counts above,
+failed calls included, are in
+[`2026-11-21_e94be35_answers.json`](eval/results/2026-11-21_e94be35_answers.json).
 
 ### The live demo
 
@@ -185,9 +186,9 @@ letter ("m²" after normalisation, "M1.2") is no number. Tests cover each case.
 "zulässig, wenn der Arbeitnehmer krank ist" was found inside "unzulässig, wenn …". A number counted
 as backed when it came from the question, so after "Darf ich 14 Stunden am Tag arbeiten?" the
 sentence "Sie dürfen 14 Stunden arbeiten [1]" passed with any real quote. And "zwanzig" or "eine
-Woche" weren't read as numbers at all. All three are closed and tested. The three dev runs above
-came before the fix, and none of their 147 shown answers fails the stricter check, so their
-numbers still hold.
+Woche" weren't read as numbers at all. All three are closed and tested. The dev runs of
+16 November came before the fix, and none of their 147 shown answers fails the stricter check. The
+runs above had it from the start.
 
 The review also asked for a check on meaning. I tried two rules against the judge's verdicts on
 the 238 sentences it rated in those runs, 21 of which it found unsupported. Requiring a sentence
@@ -202,10 +203,12 @@ run's stored answers, without an API call.
 answers, and the reasoning counts against its token limit. On the longer answers it spent all
 3,000 tokens reasoning and returned no verdict; sent again with room to finish, two of them
 needed 4,632 and 5,503. Faithfulness then left those answers out without a trace: 20 of the 141
-shown answers in the dev runs above, so its 0.91 describes the shorter ones. The limit is now
-12,000, every unusable judge reply is counted in the result file, and a shown answer without a
-verdict is recorded as "no_verdict" instead of "answered". The numbers above are still from the
-runs before the change. The calls are in
+shown answers in the dev runs of 16 November, so their 0.91 described the shorter ones and seemed
+to meet the target. The limit is now 12,000, every unusable judge reply is counted in the result
+file, and a shown answer without a verdict is recorded as "no_verdict" instead of "answered". With
+every answer rated, faithfulness is 0.85 and misses the target. How much of the drop is the long
+answers coming back I can't say: the answers were written and judged anew, and the judge now has
+more room to reason on every answer. The calls are in
 [`2026-11-20_judge_token_limit.json`](eval/results/2026-11-20_judge_token_limit.json).
 
 **The live demo reloaded the reranker for every question.** The app loads it at startup with
@@ -219,7 +222,7 @@ Recall@5, because BM25 alone reaches only 0.42, and 3 of 12 on everyday wording.
 more than makes up for it (0.83).
 
 **Questions that need two sections are the weak type.** Both sections are in the top 5 for 8 of
-12. About 8 of 12 get an answer, and the judge rates about 5 of 12 fully correct, up from 1
+12. About 9 of 12 get an answer, and the judge rates about 5 of 12 fully correct, up from 1
 before the reranker change. Most of the rest are "partly": the answer gives one section and
 misses the other.
 

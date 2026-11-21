@@ -18,8 +18,11 @@ QUESTIONS = {
 }
 NEAR = {qid for qid, q in QUESTIONS.items() if q.get("near_domain") and q["split"] == "dev"}
 
-ANSWERS = "2026-11-16_ffd9447_answers.json"
-TALLY = "2026-11-16_ffd9447_answers_tally.json"  # made from that run's details, see its note
+ANSWERS = "2026-11-21_e94be35_answers.json"
+# The runs before the judge had room to finish. Their file lacks the counts that run_answers.py now
+# saves, so the tally holds them, made from that run's details, see its note.
+OLD_ANSWERS = "2026-11-16_ffd9447_answers.json"
+OLD_TALLY = "2026-11-16_ffd9447_answers_tally.json"
 
 
 def script(name: str):
@@ -90,73 +93,98 @@ def test_the_search_table():
 
 
 def test_the_answer_table():
-    metrics = result(ANSWERS)["metrics"]
+    run = result(ANSWERS)
+    metrics = run["metrics"]
 
-    def share(name: str, unit: str) -> str:
+    def share(name: str, unit: str, target: str) -> str:
         measured = metrics[name]
         low, high = measured["interval_95"]
-        return f"| {num(measured['share'])} | {num(low)} to {num(high)} | {unit.format(measured['n'])} |"
+        return (
+            f"| {num(measured['share'])} | {num(low)} to {num(high)} | "
+            f"{unit.format(measured['n'])} | {target} |"
+        )
 
     def every_run(name: str) -> str:
         measured = metrics[name]
         assert len(set(measured["per_run"])) == 1
         return f"{round(measured['share'] * measured['n'])} of {measured['n']} in every run"
 
-    run = result(ANSWERS)
+    assert metrics["answer_rate"]["share"] < 0.90 and metrics["faithfulness"]["share"] < 0.90
+    assert metrics["correctness"]["share"] >= 0.75 and metrics["refusal_rate"]["share"] >= 0.80
+    assert run["usd_per_question"] < 0.01
     said(
-        "| Answer rate " + share("answer_rate", "{} answerable questions"),
+        "| Answer rate " + share("answer_rate", "{} answerable questions", "≥ 0.90, missed"),
         "| Citation validity: first replies that pass the check "
-        + share("citation_validity", "about {} replies"),
+        + share("citation_validity", "about {} replies", ""),
         '| Correctness: judged correct against the reference, "partly" counts as not correct '
-        + share("correctness", "about {} shown answers"),
+        + share("correctness", "about {} shown answers", "≥ 0.75"),
         "| Faithfulness: sentences the judge finds supported by their source "
-        + share("faithfulness", "about {} sentences"),
+        + share("faithfulness", "about {} sentences", "≥ 0.90, missed"),
         f"| Refusal, all unanswerable questions | {every_run('refusal_rate')} | "
         f"{num(metrics['refusal_rate']['interval_95'][0])} to "
-        f"{num(metrics['refusal_rate']['interval_95'][1])} |",
+        f"{num(metrics['refusal_rate']['interval_95'][1])} | | ≥ 0.80 |",
         f"| Refusal, of those near-domain | {every_run('refusal_rate_near_domain')} |",
         f"| API time per answer, p50 and p95 | {num(run['api_seconds']['p50'], 1)} s and "
         f"{num(run['api_seconds']['p95'], 1)} s |",
-        f"| API cost per answer | ${run['usd_per_question']} |",
+        f"| API cost per answer | ${run['usd_per_question']} | | | < 1 cent |",
         "answer rate {}, {} and {}".format(*(num(s) for s in metrics["answer_rate"]["per_run"])),
     )
-    assert metrics["answer_rate"]["share"] < 0.90
-    said("| ≥ 0.90, missed |")
-    left_out = result(TALLY)["judge_failures"]["support"]
-    said(f"| ≥ 0.90, but {left_out} answers aren't in it, see below |")
 
 
 def test_what_the_metrics_leave_out():
-    run, tally = result(ANSWERS), result(TALLY)
-    # The tally is of that run: the same outcome for every question and run.
-    relabelled = {
-        qid: [s.replace("no_verdict", "answered") for s in v]
-        for qid, v in tally["outcomes"].items()
-    }
-    assert relabelled == run["outcomes"]
+    run = result(ANSWERS)
     answerable = [
-        s for qid, v in tally["outcomes"].items() if QUESTIONS[qid]["answerable"] for s in v
+        s for qid, v in run["outcomes"].items() if QUESTIONS[qid]["answerable"] for s in v
     ]
-    shown = [
-        s for v in tally["outcomes"].values() for s in v if s not in ("no_answer", "unverified")
-    ]
-    failed, rejected = tally["judge_failures"], tally["rejections"]
-    rated = tally["sentences"]
+    failed, rejected = run["judge_failures"], run["rejections"]
+    assert failed["of"] == len(answerable) - answerable.count("unverified") - answerable.count(
+        "no_answer"
+    )
+    assert failed["correctness"] == failed["support"] == 0
     said(
         f"Of the {len(answerable)} tries at an answerable question, {answerable.count('unverified')} "
         f"ended without an answer because the check rejected both replies, and "
         f"{answerable.count('no_answer')} because the model refused.",
         f"Of the {sum(rejected.values())} replies the check rejected, "
         f"{rejected['quote not word for word']} had a quote that wasn't word for word.",
-        f"The judge's reply was unusable for {failed['correctness']} of the {failed['of']} shown "
-        f"answers on correctness and for {failed['support']} on faithfulness",
-        f"faithfulness covers {failed['of'] - failed['support']} of the {failed['of']} answers",
+        f"The judge gave a usable reply for all {failed['of']} shown answers, on correctness and on "
+        "faithfulness.",
+    )
+
+
+def test_the_judge_calls_that_failed():
+    from lotse.config import JUDGE_MODEL, JUDGE_TIMEOUT_MS
+    from lotse.generation import llm
+
+    failed = result(ANSWERS)["failed_calls"]
+    errors = [call["error"] for call in failed]
+    timeouts = [call["seconds"] for call in failed if call["error"] == "ReadTimeout"]
+    assert {call["model"] for call in failed} == {JUDGE_MODEL}
+    assert set(errors) == {"status 520", "ReadTimeout"}
+    assert timeouts == [JUDGE_TIMEOUT_MS / 1000] and llm.PATIENT_WAIT_S == 60
+    said(
+        f"{len(failed)} judge calls failed on the way, {errors.count('status 520')} with status 520 "
+        f"from the Cloudflare proxy in front of the API and {len(timeouts)} that timed out after "
+        f"{JUDGE_TIMEOUT_MS // 1000} s. Each was sent again a minute later and went through.",
+    )
+
+
+def test_the_runs_before_the_fixes():
+    run, tally = result(OLD_ANSWERS), result(OLD_TALLY)
+    # The tally is of that run: the same outcome for every question and run.
+    relabelled = {
+        qid: [s.replace("no_verdict", "answered") for s in v]
+        for qid, v in tally["outcomes"].items()
+    }
+    assert relabelled == run["outcomes"]
+    shown = [
+        s for v in tally["outcomes"].values() for s in v if s not in ("no_answer", "unverified")
+    ]
+    rated = tally["sentences"]
+    said(
         f"none of their {len(shown)} shown answers fails the stricter check",
         f"the {rated['rated']} sentences it rated in those runs, "
         f"{rated['rated'] - rated['supported']} of which it found unsupported",
-    )
-    assert failed["of"] == len(answerable) - answerable.count("unverified") - answerable.count(
-        "no_answer"
     )
 
 
@@ -172,17 +200,22 @@ def test_the_judge_token_limit():
     assert JUDGE_MAX_TOKENS >= 2 * needed[-1]
     slowest = min(c["completion_tokens"] / c["seconds"] for c in calls)  # tokens a second
     assert JUDGE_TIMEOUT_MS / 1000 > JUDGE_MAX_TOKENS / slowest
-    failed = result(TALLY)["judge_failures"]
+    failed = result(OLD_TALLY)["judge_failures"]
+    before = result(OLD_ANSWERS)["metrics"]["faithfulness"]["share"]
+    now = result(ANSWERS)["metrics"]["faithfulness"]["share"]
+    assert before >= 0.90 > now
     said(
         f"it spent all {cut[0]['completion_tokens']:,} tokens reasoning and returned no verdict",
         f"two of them needed {needed[0]:,} and {needed[1]:,}",
-        f"{failed['support']} of the {failed['of']} shown answers in the dev runs above",
+        f"{failed['support']} of the {failed['of']} shown answers in the dev runs of 16 November, "
+        f"so their {num(before)} described the shorter ones and seemed to meet the target",
         f"The limit is now {JUDGE_MAX_TOKENS:,}",
+        f"With every answer rated, faithfulness is {num(now)} and misses the target.",
     )
 
 
 def test_the_recheck_of_the_stored_answers():
-    recheck, rated = result("2026-11-16_ffd9447_recheck.json"), result(TALLY)["sentences"]
+    recheck, rated = result("2026-11-16_ffd9447_recheck.json"), result(OLD_TALLY)["sentences"]
     assert recheck["rejected_by_todays_check"] == []
     assert recheck["sentences"] == rated["rated"]
     assert recheck["unsupported"] == rated["rated"] - rated["supported"]
@@ -235,7 +268,7 @@ def test_the_tally_counts_what_the_metrics_leave_out():
 def test_the_refusal_threshold():
     from lotse.config import REFUSAL_THRESHOLD
 
-    scores = result(TALLY)["top_scores"]
+    scores = result(ANSWERS)["top_scores"]
     answerable = [s for qid, s in scores.items() if QUESTIONS[qid]["answerable"]]
     below = [qid for qid, s in scores.items() if s < REFUSAL_THRESHOLD]
     assert not any(QUESTIONS[qid]["answerable"] for qid in below)
