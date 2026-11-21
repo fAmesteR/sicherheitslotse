@@ -11,6 +11,7 @@ from functools import cache
 
 import httpx2  # what the Mistral SDK sends its requests with
 from mistralai.client import Mistral
+from mistralai.client.errors import MistralError
 from mistralai.client.utils import BackoffStrategy, RetryConfig
 from mistralai.extra import response_format_from_pydantic_model
 from pydantic import BaseModel
@@ -40,11 +41,29 @@ RETRIES = RetryConfig(
     retry_connection_errors=True,
     status_codes_override=["429", "5XX"],
 )
-# The SDK doesn't count a connection the server closes without a reply as a connection error, so
-# it never retries one. That ended an evaluation run on its fifth question. Such a call is sent
-# again, and each one is kept here with how long it waited, so a run can report them.
-DROPPED: list[dict] = []
-RESENDS = 2
+# Two failures the SDK doesn't retry ended evaluation runs. It takes a connection the server closes
+# without a reply as final, and its 15 s count from the first try, so a judge call that fails after
+# two minutes of reasoning gets no retry at all: a Cloudflare 520 ended one run that way. So ask()
+# sends such calls again itself. An answer goes again at once if its connection dropped. The
+# judge, which only the evaluation uses, gets no SDK retries and is sent again a minute later, as
+# the 520 asked, after a dropped connection, a timeout, a rate limit or a server error. Each
+# failure is kept with how long the call had run, so a run can report them.
+FAILURES: list[dict] = []
+QUICK_RESENDS = 2
+PATIENT_RESENDS, PATIENT_WAIT_S = 3, 60
+
+
+def failure(error: Exception, patient: bool) -> str | None:
+    """What went wrong, if sending the call again could help."""
+    if isinstance(error, httpx2.RemoteProtocolError):
+        return "connection closed without a reply"
+    if not patient:
+        return None  # the SDK has retried it, or it won't change
+    if isinstance(error, httpx2.TransportError):  # a timeout or a lost connection
+        return type(error).__name__
+    if isinstance(error, MistralError) and (error.status_code == 429 or error.status_code >= 500):
+        return f"status {error.status_code}"
+    return None
 
 
 def usd(model: str, prompt: int, completion: int) -> float:
@@ -97,9 +116,11 @@ def ask[Reply: BaseModel](
     max_tokens: int,
     effort: str,
     timeout_ms: int,
+    patient: bool = False,
 ) -> Reply | None:
     """One reply in the schema. None if it was cut off or doesn't fit the schema."""
-    for attempt in range(RESENDS + 1):
+    resends = PATIENT_RESENDS if patient else QUICK_RESENDS
+    for attempt in range(resends + 1):
         started = time.monotonic()
         try:
             response = client().chat.complete(
@@ -111,13 +132,18 @@ def ask[Reply: BaseModel](
                 max_tokens=max_tokens,
                 reasoning_effort=effort,
                 timeout_ms=timeout_ms,  # without it the SDK waits up to five minutes
+                retries=None if patient else RETRIES,
             )
             break
-        except httpx2.RemoteProtocolError:
-            with USAGE_LOCK:
-                DROPPED.append({"model": model, "seconds": round(time.monotonic() - started, 1)})
-            if attempt == RESENDS:
+        except Exception as error:
+            if (what := failure(error, patient)) is None:
                 raise
+            seconds = round(time.monotonic() - started, 1)
+            with USAGE_LOCK:
+                FAILURES.append({"model": model, "seconds": seconds, "error": what})
+            if attempt == resends:
+                raise
+            time.sleep(PATIENT_WAIT_S if patient else 0)
     used = response.usage
     charge(model, used.prompt_tokens or 0, used.completion_tokens or 0)
     content = response.choices[0].message.content
@@ -135,4 +161,12 @@ def complete(messages: list[dict]) -> Answer | None:
 
 def judge[Reply: BaseModel](messages: list[dict], schema: type[Reply]) -> Reply | None:
     """The same kind of call to a second model, which grades what the first one wrote."""
-    return ask(JUDGE_MODEL, messages, schema, JUDGE_MAX_TOKENS, JUDGE_EFFORT, JUDGE_TIMEOUT_MS)
+    return ask(
+        JUDGE_MODEL,
+        messages,
+        schema,
+        JUDGE_MAX_TOKENS,
+        JUDGE_EFFORT,
+        JUDGE_TIMEOUT_MS,
+        patient=True,
+    )
