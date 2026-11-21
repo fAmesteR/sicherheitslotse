@@ -2,12 +2,14 @@
 
 import os
 import threading
+import time
 from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import cache
 
+import httpx2  # what the Mistral SDK sends its requests with
 from mistralai.client import Mistral
 from mistralai.client.utils import BackoffStrategy, RetryConfig
 from mistralai.extra import response_format_from_pydantic_model
@@ -38,6 +40,11 @@ RETRIES = RetryConfig(
     retry_connection_errors=True,
     status_codes_override=["429", "5XX"],
 )
+# The SDK doesn't count a connection the server closes without a reply as a connection error, so
+# it never retries one. That ended an evaluation run on its fifth question. Such a call is sent
+# again, and each one is kept here with how long it waited, so a run can report them.
+DROPPED: list[dict] = []
+RESENDS = 2
 
 
 def usd(model: str, prompt: int, completion: int) -> float:
@@ -92,16 +99,25 @@ def ask[Reply: BaseModel](
     timeout_ms: int,
 ) -> Reply | None:
     """One reply in the schema. None if it was cut off or doesn't fit the schema."""
-    response = client().chat.complete(
-        model=model,
-        messages=messages,
-        response_format=response_format_from_pydantic_model(schema),  # schema mode, strict
-        temperature=0,  # still not repeatable: the same request gave different replies
-        top_p=1,  # the large model demands this with temperature 0
-        max_tokens=max_tokens,
-        reasoning_effort=effort,
-        timeout_ms=timeout_ms,  # without it the SDK waits up to five minutes
-    )
+    for attempt in range(RESENDS + 1):
+        started = time.monotonic()
+        try:
+            response = client().chat.complete(
+                model=model,
+                messages=messages,
+                response_format=response_format_from_pydantic_model(schema),  # strict schema mode
+                temperature=0,  # still not repeatable: the same request gave different replies
+                top_p=1,  # the large model demands this with temperature 0
+                max_tokens=max_tokens,
+                reasoning_effort=effort,
+                timeout_ms=timeout_ms,  # without it the SDK waits up to five minutes
+            )
+            break
+        except httpx2.RemoteProtocolError:
+            with USAGE_LOCK:
+                DROPPED.append({"model": model, "seconds": round(time.monotonic() - started, 1)})
+            if attempt == RESENDS:
+                raise
     used = response.usage
     charge(model, used.prompt_tokens or 0, used.completion_tokens or 0)
     content = response.choices[0].message.content

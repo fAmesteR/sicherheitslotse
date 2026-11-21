@@ -277,6 +277,7 @@ def main() -> None:
         "usd_per_question": round(cost(config.ANSWER_MODEL) / len(rows), 5),
         "usd_judge_total": round(cost(config.JUDGE_MODEL), 3),
         "tokens": {model: dict(used) for model, used in llm.USAGE.items()},
+        "dropped_calls": llm.DROPPED,  # sent again, see llm.py
         # The best rerank score of each question, which REFUSAL_THRESHOLD is compared with.
         "top_scores": {
             q["id"]: round(ranked[q["question"]][0][0], 2) if ranked[q["question"]] else None
@@ -287,6 +288,7 @@ def main() -> None:
         print(f"{name:26} {json.dumps(value)}")
     print(f"judge replies unusable: {result['judge_failures']}")
     print(f"rejected replies: {result['rejections']}")
+    print(f"calls the server dropped and that were sent again: {result['dropped_calls']}")
     print(f"api_seconds {result['api_seconds']}  usd_per_question {result['usd_per_question']}")
     path = RESULTS / f"{result['date']}_{result['commit']}_answers.json"
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
