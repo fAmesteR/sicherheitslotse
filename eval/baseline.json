@@ -14,12 +14,12 @@
   ],
   "answers": {
     "metrics": {
-      "citation_validity": 0.769,
-      "faithfulness": 0.912,
+      "citation_validity": 0.774,
+      "faithfulness": 0.852,
       "refusal_rate": 0.9
     },
-    "date": "2026-11-16",
-    "commit": "ffd9447",
+    "date": "2026-11-21",
+    "commit": "e94be35",
     "split": "dev",
     "runs": 3,
     "questions": 80,

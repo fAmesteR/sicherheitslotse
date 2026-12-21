@@ -1,0 +1,1631 @@
+{
+  "date": "2026-11-14",
+  "commit": "ffca045-dirty",
+  "split": "dev",
+  "runs": 3,
+  "questions": 80,
+  "answer_model": "mistral-small-2603",
+  "note": "the pipeline answered the dev questions without the judge, three runs per variant, retrieval from the same cache; outcomes per question and run, as the pipeline returned them",
+  "variants": {
+    "A_current": {
+      "change": "the prompt and the check of ffca045",
+      "outcomes": {
+        "d001": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d002": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d003": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d005": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d007": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d008": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d009": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d011": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d012": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d013": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d014": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d015": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d016": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d017": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d019": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d020": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d021": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d022": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d024": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d025": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d027": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d029": [
+          "no_answer",
+          "no_answer",
+          "answered"
+        ],
+        "d030": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d031": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d032": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d033": [
+          "unverified",
+          "answered",
+          "unverified"
+        ],
+        "d034": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d035": [
+          "no_answer",
+          "no_answer",
+          "answered"
+        ],
+        "d036": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d037": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d038": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d039": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d040": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d041": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d042": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d043": [
+          "unverified",
+          "answered",
+          "answered"
+        ],
+        "d044": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d045": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d048": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d049": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d050": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d051": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d052": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d053": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d056": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d057": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d058": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d059": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d061": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d062": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d063": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d064": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d065": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d066": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d067": [
+          "unverified",
+          "answered",
+          "unverified"
+        ],
+        "d068": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d069": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d070": [
+          "answered",
+          "answered",
+          "unverified"
+        ],
+        "d071": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d072": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d076": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d077": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d078": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d079": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d080": [
+          "no_answer",
+          "answered",
+          "answered"
+        ],
+        "d081": [
+          "answered",
+          "answered",
+          "unverified"
+        ],
+        "d082": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d083": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d084": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d085": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d089": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d090": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d091": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d092": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d093": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d094": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d095": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d096": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d097": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d098": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ]
+      }
+    },
+    "B_check_fix": {
+      "change": "the number check of c22a39e, the prompt of ffca045",
+      "outcomes": {
+        "d001": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d002": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d003": [
+          "unverified",
+          "unverified",
+          "answered"
+        ],
+        "d005": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d007": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d008": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d009": [
+          "unverified",
+          "unverified",
+          "answered"
+        ],
+        "d011": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d012": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d013": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d014": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d015": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d016": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d017": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d019": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d020": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d021": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d022": [
+          "no_answer",
+          "no_answer",
+          "unverified"
+        ],
+        "d024": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d025": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d027": [
+          "unverified",
+          "answered",
+          "unverified"
+        ],
+        "d029": [
+          "answered",
+          "no_answer",
+          "no_answer"
+        ],
+        "d030": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d031": [
+          "answered",
+          "answered",
+          "unverified"
+        ],
+        "d032": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d033": [
+          "answered",
+          "unverified",
+          "unverified"
+        ],
+        "d034": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d035": [
+          "no_answer",
+          "answered",
+          "no_answer"
+        ],
+        "d036": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d037": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d038": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d039": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d040": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d041": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d042": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d043": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d044": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d045": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d048": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d049": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d050": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d051": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d052": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d053": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d056": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d057": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d058": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d059": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d061": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d062": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d063": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d064": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d065": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d066": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d067": [
+          "answered",
+          "unverified",
+          "unverified"
+        ],
+        "d068": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d069": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d070": [
+          "unverified",
+          "unverified",
+          "answered"
+        ],
+        "d071": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d072": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d076": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d077": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d078": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d079": [
+          "answered",
+          "answered",
+          "no_answer"
+        ],
+        "d080": [
+          "answered",
+          "answered",
+          "no_answer"
+        ],
+        "d081": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d082": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d083": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d084": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d085": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d089": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d090": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d091": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d092": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d093": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d094": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d095": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d096": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d097": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d098": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ]
+      }
+    },
+    "C1_rule": {
+      "change": "the number check and the prompt of c22a39e: a source must cover the same group of people, role and subject",
+      "outcomes": {
+        "d001": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d002": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d003": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d005": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d007": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d008": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d009": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d011": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d012": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d013": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d014": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d015": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d016": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d017": [
+          "unverified",
+          "answered",
+          "answered"
+        ],
+        "d019": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d020": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d021": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d022": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d024": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d025": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d027": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d029": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d030": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d031": [
+          "no_answer",
+          "unverified",
+          "no_answer"
+        ],
+        "d032": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d033": [
+          "unverified",
+          "answered",
+          "unverified"
+        ],
+        "d034": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d035": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d036": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d037": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d038": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d039": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d040": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d041": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d042": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d043": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d044": [
+          "unverified",
+          "unverified",
+          "answered"
+        ],
+        "d045": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d048": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d049": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d050": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d051": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d052": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d053": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d056": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d057": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d058": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d059": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d061": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d062": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d063": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d064": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d065": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d066": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d067": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d068": [
+          "answered",
+          "answered",
+          "unverified"
+        ],
+        "d069": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d070": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d071": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d072": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d076": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d077": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d078": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d079": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d080": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d081": [
+          "unverified",
+          "answered",
+          "unverified"
+        ],
+        "d082": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d083": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d084": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d085": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d089": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d090": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d091": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d092": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d093": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d094": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d095": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d096": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d097": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d098": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ]
+      }
+    },
+    "C2_rule_and_scope": {
+      "change": "as C1_rule, plus a sentence naming what the laws cover",
+      "outcomes": {
+        "d001": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d002": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d003": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d005": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d007": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d008": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d009": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d011": [
+          "unverified",
+          "answered",
+          "answered"
+        ],
+        "d012": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d013": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d014": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d015": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d016": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d017": [
+          "unverified",
+          "answered",
+          "answered"
+        ],
+        "d019": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d020": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d021": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d022": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d024": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d025": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d027": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d029": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d030": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d031": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d032": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d033": [
+          "answered",
+          "unverified",
+          "unverified"
+        ],
+        "d034": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d035": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d036": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d037": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d038": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d039": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d040": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d041": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d042": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d043": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d044": [
+          "unverified",
+          "answered",
+          "unverified"
+        ],
+        "d045": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d048": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d049": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d050": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d051": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d052": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d053": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d056": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d057": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d058": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d059": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d061": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d062": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d063": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d064": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d065": [
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "d066": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d067": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d068": [
+          "unverified",
+          "answered",
+          "answered"
+        ],
+        "d069": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d070": [
+          "answered",
+          "answered",
+          "unverified"
+        ],
+        "d071": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d072": [
+          "unverified",
+          "unverified",
+          "unverified"
+        ],
+        "d076": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d077": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d078": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d079": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d080": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d081": [
+          "answered",
+          "unverified",
+          "answered"
+        ],
+        "d082": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d083": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d084": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d085": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d089": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d090": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d091": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d092": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d093": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d094": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d095": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d096": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d097": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ],
+        "d098": [
+          "no_answer",
+          "no_answer",
+          "no_answer"
+        ]
+      }
+    }
+  }
+}

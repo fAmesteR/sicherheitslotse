@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-20",
+  "judge_model": "mistral-large-4-0",
+  "judge_effort": "medium",
+  "note": "two faithfulness judgments whose reply was unusable in the ffd9447 runs, sent again with the same prompt at the old limit and at a higher one",
+  "calls": [
+    {
+      "answer": "d016",
+      "run": 1,
+      "max_tokens": 3000,
+      "seconds": 103,
+      "finish_reason": "length",
+      "completion_tokens": 3000,
+      "reply_parts": [
+        "ThinkChunk"
+      ],
+      "valid_verdict": false
+    },
+    {
+      "answer": "d030",
+      "run": 2,
+      "max_tokens": 3000,
+      "seconds": 103,
+      "finish_reason": "length",
+      "completion_tokens": 3000,
+      "reply_parts": [
+        "ThinkChunk"
+      ],
+      "valid_verdict": false
+    },
+    {
+      "answer": "d016",
+      "run": 1,
+      "max_tokens": 8000,
+      "seconds": 141,
+      "finish_reason": "stop",
+      "completion_tokens": 4632,
+      "reply_parts": [
+        "ThinkChunk",
+        "TextChunk"
+      ],
+      "valid_verdict": true
+    },
+    {
+      "answer": "d030",
+      "run": 2,
+      "max_tokens": 8000,
+      "seconds": 140,
+      "finish_reason": "stop",
+      "completion_tokens": 5503,
+      "reply_parts": [
+        "ThinkChunk",
+        "TextChunk"
+      ],
+      "valid_verdict": true
+    }
+  ]
+}

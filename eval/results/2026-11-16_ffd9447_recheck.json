@@ -1,0 +1,17 @@
+{
+  "details": "eval_answers_ffd9447.jsonl",
+  "shown": 147,
+  "rejected_by_todays_check": [],
+  "sentences": 238,
+  "unsupported": 21,
+  "rules": {
+    "no shared content word": {
+      "caught": 3,
+      "wrongly_rejected": 2
+    },
+    "negation on one side": {
+      "caught": 4,
+      "wrongly_rejected": 20
+    }
+  }
+}

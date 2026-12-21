@@ -1,0 +1,505 @@
+{
+  "run": "2026-11-16_ffd9447_answers.json",
+  "note": "made on 2026-11-20 by run_answers.tally from that run's per-question details, which hold full answer texts and stay on this machine; top_scores come from the same retrieval, rerun from the stored index. Later runs save these fields themselves.",
+  "details_sha256": "42af4a8aa55ce05f1536e3ccb690ef945f92d13b10535759ab398c6959ea1b6c",
+  "top_scores": {
+    "d001": -3.48,
+    "d002": -1.07,
+    "d003": 0.29,
+    "d005": -3.22,
+    "d007": 1.34,
+    "d008": 2.0,
+    "d009": 2.98,
+    "d011": 0.45,
+    "d012": 2.72,
+    "d013": 1.44,
+    "d014": 3.25,
+    "d015": 1.45,
+    "d016": -4.67,
+    "d017": 2.44,
+    "d019": 1.63,
+    "d020": 1.88,
+    "d021": -0.03,
+    "d022": -2.15,
+    "d024": -4.19,
+    "d025": 1.47,
+    "d027": 2.71,
+    "d029": -4.37,
+    "d030": -0.22,
+    "d031": -5.0,
+    "d032": 4.18,
+    "d033": 3.62,
+    "d034": -1.47,
+    "d035": 3.34,
+    "d036": -0.89,
+    "d037": -0.37,
+    "d038": 5.12,
+    "d039": 4.13,
+    "d040": 3.43,
+    "d041": 6.33,
+    "d042": 1.3,
+    "d043": -0.42,
+    "d044": 6.07,
+    "d045": 5.0,
+    "d048": 0.68,
+    "d049": 4.39,
+    "d050": 1.88,
+    "d051": 2.16,
+    "d052": 1.35,
+    "d053": 6.29,
+    "d056": -1.0,
+    "d057": -4.01,
+    "d058": -3.37,
+    "d059": -1.0,
+    "d061": 1.02,
+    "d062": -0.97,
+    "d063": 4.97,
+    "d064": 4.11,
+    "d065": 3.35,
+    "d066": 4.65,
+    "d067": 3.96,
+    "d068": 2.8,
+    "d069": 4.45,
+    "d070": -0.62,
+    "d071": 1.83,
+    "d072": 3.38,
+    "d076": -6.77,
+    "d077": -3.76,
+    "d078": -3.79,
+    "d079": 0.82,
+    "d080": -4.5,
+    "d081": 0.22,
+    "d082": -3.9,
+    "d083": -0.12,
+    "d084": -1.54,
+    "d085": -1.55,
+    "d089": -2.53,
+    "d090": -6.58,
+    "d091": -4.51,
+    "d092": -7.08,
+    "d093": -1.96,
+    "d094": -8.17,
+    "d095": -8.68,
+    "d096": -10.47,
+    "d097": -9.98,
+    "d098": -10.95
+  },
+  "judge_failures": {
+    "correctness": 3,
+    "support": 20,
+    "of": 141
+  },
+  "sentences": {
+    "rated": 238,
+    "supported": 217
+  },
+  "rejections": {
+    "quote not word for word": 47,
+    "sentence without a source": 7,
+    "quote under three words": 7,
+    "source without a quote": 4,
+    "number not in its source": 4
+  },
+  "outcomes": {
+    "d001": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d002": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d003": [
+      "partly",
+      "partly",
+      "partly"
+    ],
+    "d005": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d007": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d008": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d009": [
+      "unverified",
+      "unverified",
+      "unverified"
+    ],
+    "d011": [
+      "partly",
+      "partly",
+      "no_verdict"
+    ],
+    "d012": [
+      "unverified",
+      "unverified",
+      "unverified"
+    ],
+    "d013": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d014": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d015": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d016": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d017": [
+      "unverified",
+      "correct",
+      "correct"
+    ],
+    "d019": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d020": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d021": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d022": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d024": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d025": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d027": [
+      "no_answer",
+      "unverified",
+      "no_answer"
+    ],
+    "d029": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d030": [
+      "partly",
+      "partly",
+      "correct"
+    ],
+    "d031": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d032": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d033": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d034": [
+      "wrong",
+      "partly",
+      "no_verdict"
+    ],
+    "d035": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d036": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d037": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d038": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d039": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d040": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d041": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d042": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d043": [
+      "unverified",
+      "unverified",
+      "partly"
+    ],
+    "d044": [
+      "partly",
+      "unverified",
+      "unverified"
+    ],
+    "d045": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d048": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d049": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d050": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d051": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d052": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d053": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d056": [
+      "unverified",
+      "correct",
+      "unverified"
+    ],
+    "d057": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d058": [
+      "partly",
+      "unverified",
+      "partly"
+    ],
+    "d059": [
+      "unverified",
+      "correct",
+      "correct"
+    ],
+    "d061": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d062": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d063": [
+      "correct",
+      "correct",
+      "no_verdict"
+    ],
+    "d064": [
+      "unverified",
+      "partly",
+      "partly"
+    ],
+    "d065": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d066": [
+      "unverified",
+      "unverified",
+      "partly"
+    ],
+    "d067": [
+      "unverified",
+      "unverified",
+      "unverified"
+    ],
+    "d068": [
+      "correct",
+      "correct",
+      "correct"
+    ],
+    "d069": [
+      "partly",
+      "partly",
+      "partly"
+    ],
+    "d070": [
+      "unverified",
+      "unverified",
+      "unverified"
+    ],
+    "d071": [
+      "partly",
+      "partly",
+      "partly"
+    ],
+    "d072": [
+      "unverified",
+      "unverified",
+      "unverified"
+    ],
+    "d076": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d077": [
+      "answered",
+      "answered",
+      "answered"
+    ],
+    "d078": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d079": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d080": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d081": [
+      "answered",
+      "answered",
+      "answered"
+    ],
+    "d082": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d083": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d084": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d085": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d089": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d090": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d091": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d092": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d093": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d094": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d095": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d096": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d097": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ],
+    "d098": [
+      "no_answer",
+      "no_answer",
+      "no_answer"
+    ]
+  }
+}

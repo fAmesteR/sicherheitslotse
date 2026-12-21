@@ -14,6 +14,7 @@ import random
 import re
 import subprocess
 import time
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from huggingface_hub import get_token
 
 from lotse.config import ROOT, SPACE_REPO
 from lotse.generation.answer import NO_ANSWER
+from lotse.metrics import percentile
 
 HERE = Path(__file__).parent
 # Two that the Space answers with a source, one it must refuse. The first two are on its page.
@@ -60,6 +62,23 @@ def smoke(client: Client) -> None:
         raise SystemExit("Smoke check failed:\n" + "\n".join(failed))
 
 
+def summary(rows: list[dict]) -> dict:
+    """What this client saw, percentiles as the Space's /metrics takes them. Each outcome is
+    counted by whether the laws answer the question, so a wrong answer or a missed one shows, and
+    a question that failed is counted as an error, not dropped."""
+    seconds = sorted(row["seconds"] for row in rows)
+    outcomes: dict[str, Counter] = {"answerable": Counter(), "not_answerable": Counter()}
+    for row in rows:
+        group = "not_answerable" if row["type"] == "not_answerable" else "answerable"
+        outcomes[group]["error" if row["error"] else row["status"]] += 1
+    return {
+        "p50_seconds": percentile(seconds, 0.50),
+        "p95_seconds": percentile(seconds, 0.95),
+        "slowest_seconds": seconds[-1],
+        "outcomes": {group: dict(counts) for group, counts in outcomes.items()},
+    }
+
+
 def measure(client: Client, count: int) -> None:
     lines = (HERE / "questions.jsonl").read_text(encoding="utf-8").splitlines()
     questions = [q for q in map(json.loads, lines) if q["split"] == "dev"]
@@ -83,11 +102,15 @@ def measure(client: Client, count: int) -> None:
         "note": "seconds per row are timed by this client, network and queue included; "
         "metrics are the Space's /metrics after the questions",
         "metrics": client.predict(api_name="/metrics"),
+        "client": summary(rows),
         "rows": rows,
     }
     path = HERE / "results" / f"{result['date']}_{result['commit']}_live.json"
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(result["metrics"], indent=2), f"\nsaved to {path.relative_to(ROOT)}")
+    print(json.dumps(result["metrics"], indent=2), json.dumps(result["client"], indent=2))
+    print(f"saved to {path.relative_to(ROOT)}")
+    if errors := [row for row in rows if row["error"]]:
+        raise SystemExit(f"{len(errors)} of {len(rows)} questions failed, see the saved rows")
 
 
 def main() -> None:
